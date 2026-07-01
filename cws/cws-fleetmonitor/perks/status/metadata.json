@@ -1,0 +1,16 @@
+{
+  "perk": "status",
+  "skill": "cws-fleetmonitor",
+  "description": "Read-only health of the fleet-monitor dashboard: is the supervised service loaded, is the port serving, and is the background mirror loop FRESH (not silently wedged). Reports mirror age vs the interval so a frozen-but-alive loop is caught, not just a dead process. Value-free; no mutation.",
+  "rules": [
+    "read-only \u2014 never starts/stops anything",
+    "snapshot_fresh compares the heartbeat node's mirror mtime against MIRROR_INTERVAL*6+30s",
+    "exits non-zero if not serving OR the snapshot is STALE (usable as a probe)"
+  ],
+  "usage": "All vars optional. LABEL, PORT, HOST_BIND (auto->tailnet), MIRROR_DIR, HEARTBEAT_NODE, MIRROR_INTERVAL. Output: ${RECORD_STORE}/status.json.",
+  "limitation": "Reports on the LOCAL control host's service. HEARTBEAT_NODE must match a real roster node for the freshness check.",
+  "minimal_example": {
+    "perk": "status",
+    "vars": {}
+  }
+}
