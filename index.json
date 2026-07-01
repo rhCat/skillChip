@@ -49,7 +49,7 @@
     {
       "skill": "cws:cws-fleetmonitor",
       "namespace": "cws",
-      "skill_sha": "d6399790081ab618c333187f2186dac81e687b490cd7e1c1f3cf90e39dea4b2d",
+      "skill_sha": "bd4c51ab7cfd0a424eb5fd0b8a897410cd04df4e545e5df2e9b3c57f31f17784",
       "file_count": 18
     },
     {
@@ -263,5 +263,5 @@
       "file_count": 10
     }
   ],
-  "chip_sha": "e71db68951aa7a07fd482d685527af8c86a4b8e6ce3c7e7c4cbb2575173b286d"
+  "chip_sha": "ef910d02bc0d8cd46313956934a60350d593f308b95d4c9943f7a37f4e39ef22"
 }

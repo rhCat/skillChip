@@ -41,6 +41,7 @@ This skill governs its whole lifecycle as a **parameterized, host-agnostic** ser
 | `CYBERWARE_ROOT` | the cyberware checkout | `~/hunyuan/cyberware` |
 | `LABEL` | service label / unit name | `com.cyberware.fleetdash` |
 | `FLEET_HOME` · `LOG_DIR` | where rendered scripts / logs live | `~/fleet` · `~/.cyberware` |
+| `KEEP_SCRIPTS` | (`down` only) `1` = leave the rendered launcher/watchdog on disk; remove the unit only | unset |
 
 ## Security
 

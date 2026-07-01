@@ -36,6 +36,10 @@ if [ "${KEEP_SCRIPTS:-0}" != "1" ]; then
 fi
 
 mkdir -p "$REC"
-python3 -c "import json,sys; json.dump({'ok':True,'label':sys.argv[1],'removed':sys.argv[2:]}, open('$REC/down.json','w'), indent=1)" \
-  "$LABEL" "${removed[@]:-}"
+# pass paths as ARGV (no python-string interpolation); build removed[] only when non-empty so it records [] not [""]
+args=("$LABEL" "$REC/down.json")
+[ ${#removed[@]} -gt 0 ] && args+=("${removed[@]}")
+python3 -c 'import json,sys
+json.dump({"ok":True,"label":sys.argv[1],"removed":sys.argv[3:]}, open(sys.argv[2],"w"), indent=1)' \
+  "${args[@]}"
 echo "fleetmon_down: $LABEL stopped + unregistered; ${#removed[@]} artifact(s) removed (mirror preserved)"

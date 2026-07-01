@@ -41,17 +41,19 @@ _tailnet_ip() {
 if [ "$HOST_BIND" = "auto" ]; then HOST_BIND="$(_tailnet_ip)"; fi
 : "${HOST_BIND:=127.0.0.1}"                                   # last-resort loopback so we never fail-open
 
-# heartbeat node = first roster node unless pinned (never a hardcoded name)
-HEARTBEAT_NODE="${HEARTBEAT_NODE:-$(python3 -c "import json,sys;
-d=json.load(open('$FLEET_CONFIG')); n=(d.get('nodes') or [{}])[0].get('name','');
-print(n)" 2>/dev/null || true)}"
+# heartbeat node = first roster node unless pinned — FLEET_CONFIG passed as ARGV, never string-interpolated
+HEARTBEAT_NODE="${HEARTBEAT_NODE:-$(python3 -c 'import json,sys
+try:
+    print((json.load(open(sys.argv[1])).get("nodes") or [{}])[0].get("name",""))
+except Exception:
+    pass' "$FLEET_CONFIG" 2>/dev/null || true)}"
 
 # input validation — values are operator-supplied and get interpolated into rendered scripts, plists, and
 # launchctl/systemctl args; reject anything that could break out (argument/shell injection, path traversal)
 _num(){ case "${1:-}" in ''|*[!0-9]*) return 1;; esac; }
 _id(){  case "${1:-}" in ''|*[!A-Za-z0-9._-]*) return 1;; esac; }
 _ip(){  case "${1:-}" in ''|*[!0-9a-fA-F:.]*) return 1;; esac; }
-_path(){ case "${1:-}" in *[!A-Za-z0-9._/~\ -]*) return 1;; esac; }        # no ; | & $ ` ( ) < > " '
+_path(){ case "${1:-}" in *[!A-Za-z0-9._/\ -]*) return 1;; esac; }        # abs/relative path; no ~, no ; | & $ ` ( ) < > " '
 _num  "$PORT"            || { echo "fleetmon_deploy: PORT must be an integer" >&2; exit 2; }
 _num  "$MIRROR_INTERVAL" || { echo "fleetmon_deploy: MIRROR_INTERVAL must be an integer" >&2; exit 2; }
 _id   "$LABEL"           || { echo "fleetmon_deploy: LABEL must match [A-Za-z0-9._-]" >&2; exit 2; }
@@ -91,7 +93,7 @@ cat > "$WATCHDOG" <<WSH
 set -euo pipefail
 MARK="${MIRROR_DIR}/${HEARTBEAT_NODE}/index.json"
 [ -f "\$MARK" ] || exit 0
-mt=\$(stat -f %m "\$MARK" 2>/dev/null || stat -c %Y "\$MARK" 2>/dev/null)
+mt=\$(stat -c %Y "\$MARK" 2>/dev/null || stat -f %m "\$MARK" 2>/dev/null)
 age=\$(( \$(date +%s) - \${mt:-0} ))
 if [ "\$age" -gt \$(( ${MIRROR_INTERVAL} * 6 + 30 )) ]; then
   echo "\$(date -u +%FT%TZ) fleetdash mirror stale \${age}s -> restart" >> "${LOG_DIR}/fleetdash.watchdog.log"
