@@ -28,7 +28,7 @@ elif command -v systemctl >/dev/null 2>&1; then
   systemctl --user daemon-reload 2>/dev/null || true
 fi
 
-# clear any bare listener the service left, then optionally drop the rendered scripts
+# optionally drop the rendered launcher/watchdog (the unit already stopped the process + freed the port)
 if [ "${KEEP_SCRIPTS:-0}" != "1" ]; then
   for f in "$FLEET_HOME/fleetdash.sh" "$FLEET_HOME/fleetdash-watchdog.sh"; do
     [ -f "$f" ] && rm -f "$f" && removed+=("$f")

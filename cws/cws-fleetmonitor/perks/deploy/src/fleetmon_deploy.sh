@@ -66,6 +66,9 @@ done
 mkdir -p "$FLEET_HOME" "$LOG_DIR"
 LAUNCHER="$FLEET_HOME/fleetdash.sh"
 WATCHDOG="$FLEET_HOME/fleetdash-watchdog.sh"
+# fleetdash writes the per-node mirror dir via _safe (non [A-Za-z0-9_-] -> _); sanitize the heartbeat node the
+# same way so the watchdog's mark path matches the real dir even for a node name with a dot/etc.
+HB_SAFE="$(printf '%s' "${HEARTBEAT_NODE:-}" | tr -c 'A-Za-z0-9_-' '_')"
 
 # non-loopback bind has no app-auth -> require the explicit operator ack the dashboard itself enforces
 OPEN_ACK=""
@@ -91,7 +94,7 @@ cat > "$WATCHDOG" <<WSH
 # fleetdash freeze-watchdog — rendered by cws-fleetmonitor:deploy. KeepAlive/systemd Restart can't catch a
 # loop that wedges while the process stays alive; the durable mirror stops advancing, so kick the service.
 set -euo pipefail
-MARK="${MIRROR_DIR}/${HEARTBEAT_NODE}/index.json"
+MARK="${MIRROR_DIR}/${HB_SAFE}/index.json"
 [ -f "\$MARK" ] || exit 0
 mt=\$(stat -c %Y "\$MARK" 2>/dev/null || stat -f %m "\$MARK" 2>/dev/null)
 age=\$(( \$(date +%s) - \${mt:-0} ))
@@ -166,6 +169,8 @@ OnUnitActiveSec=60
 [Install]
 WantedBy=timers.target
 TMR
+  # enable-linger so the --user manager (and thus the dashboard) starts at BOOT, not only on interactive login
+  loginctl enable-linger "$(id -un)" 2>/dev/null || echo "  (enable-linger failed — reboot-survival needs: sudo loginctl enable-linger $(id -un))" >&2
   systemctl --user daemon-reload 2>/dev/null || true
   systemctl --user enable --now "${LABEL}.service" "${LABEL}-watchdog.timer" 2>/dev/null || true
   SUPERVISOR="systemd"

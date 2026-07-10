@@ -37,8 +37,6 @@
   },
   "requires": [
     "bash",
-    "python3",
-    "curl",
-    "lsof"
+    "python3"
   ]
 }
