@@ -2,7 +2,7 @@
   "chip": "skillChip",
   "version": 2,
   "cartridge": false,
-  "count": 43,
+  "count": 44,
   "skills": [
     {
       "skill": "cws:cws-addperk",
@@ -257,11 +257,17 @@
       "file_count": 18
     },
     {
+      "skill": "hermes:toolgate",
+      "namespace": "hermes",
+      "skill_sha": "8bca21693512eb4edaa11d5efc72fb1b71a14470a4fc6b0a135cec62d7b14f14",
+      "file_count": 42
+    },
+    {
       "skill": "llm:llm-extract",
       "namespace": "llm",
       "skill_sha": "c86a41867c283b17f7e956b20b76e595850201f7c03bff2f17fb7f77e5690b11",
       "file_count": 10
     }
   ],
-  "chip_sha": "4fac91e210c94367b93b015cb2cdc2faa274bb6dec6521e3bb90822bfa1f2965"
+  "chip_sha": "c533b814351b04882df61e944a978542fde9875c165b8401ea95eb5953a73148"
 }
