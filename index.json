@@ -2,7 +2,7 @@
   "chip": "skillChip",
   "version": 2,
   "cartridge": false,
-  "count": 44,
+  "count": 45,
   "skills": [
     {
       "skill": "cws:cws-addperk",
@@ -45,6 +45,12 @@
       "namespace": "cws",
       "skill_sha": "b83f4756fb5b09d2e91645e8a763ee1fe555af70cb785f9c61562907fe5033bd",
       "file_count": 22
+    },
+    {
+      "skill": "cws:cws-fleetmonitor",
+      "namespace": "cws",
+      "skill_sha": "356dc00d1a06ef82897135f00a653d00421acb2b23f3526572291a863bba9eee",
+      "file_count": 18
     },
     {
       "skill": "cws:cws-ledgercheck",
@@ -269,5 +275,5 @@
       "file_count": 10
     }
   ],
-  "chip_sha": "c533b814351b04882df61e944a978542fde9875c165b8401ea95eb5953a73148"
+  "chip_sha": "d79205a89be16cb85b152268777b126da221070125c982c0a44e920dfbaa20a7"
 }
