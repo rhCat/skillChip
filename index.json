@@ -2,7 +2,7 @@
   "chip": "skillChip",
   "version": 2,
   "cartridge": false,
-  "count": 227,
+  "count": 228,
   "skills": [
     {
       "skill": "claude-red:offensive-active-directory",
@@ -1365,7 +1365,13 @@
       "namespace": "openai",
       "skill_sha": "d5d032ee34dca6a3a58a8b0e1b3e196b6a0186494f6d3d77a8674818003af29b",
       "file_count": 21
+    },
+    {
+      "skill": "reflex:hello",
+      "namespace": "reflex",
+      "skill_sha": "1e1bcf52f1b74f39b881ca4cd505fc251c5297ece27d17dbe8f8749123fe0266",
+      "file_count": 11
     }
   ],
-  "chip_sha": "cace881f8861a6be61b6755ab7d883a30694def480888f801de492dcbac3ada8"
+  "chip_sha": "91c70dd61c090f79157a094bda01b51c89e365d1fa8304eb45a3c1f3cabd1a8b"
 }

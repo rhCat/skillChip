@@ -1,0 +1,23 @@
+{
+  "tool": "reflex_hello",
+  "inputs": {
+    "CUE": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "outputs": {
+    "greeting": {
+      "path": "${RECORD_STORE}/greeting.txt",
+      "type": "file"
+    },
+    "receipt": {
+      "path": "${RECORD_STORE}/hello_receipt.json",
+      "type": "file"
+    }
+  },
+  "checks": {
+    "exit_zero": true,
+    "output_exists": "${RECORD_STORE}/hello_receipt.json"
+  }
+}

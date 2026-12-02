@@ -1,0 +1,18 @@
+{
+  "perk": "emit",
+  "skill": "reflex:hello",
+  "description": "Governed, effect-free hello-world using the pinned Reflex LPP blueprint",
+  "rules": [
+    "Require CUE=hello_world and exact blueprint id/version",
+    "Write the greeting to the confined run store; read its bytes back before LPP OBSERVE",
+    "Do not grant an external action or claim the caller process is Cyberware-signed"
+  ],
+  "usage": "Reflex caller proposes locally, then claims reflex:hello/emit and requests one delegated step",
+  "limitation": "The monitor signs the delegated tool step, not the agent-side Rust process or a remote target",
+  "minimal_example": {
+    "perk": "emit",
+    "vars": {
+      "CUE": "hello_world"
+    }
+  }
+}

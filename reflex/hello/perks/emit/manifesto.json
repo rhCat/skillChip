@@ -1,0 +1,21 @@
+{
+  "_perk": "emit",
+  "sequence": [
+    "reflex_hello"
+  ],
+  "tools": {
+    "reflex_hello": {
+      "binary": "python3",
+      "params": {
+        "CUE": "${CUE}"
+      }
+    }
+  },
+  "env": {
+    "CUE": "${CUE}",
+    "RECORD_STORE": "${record_store}"
+  },
+  "requires": [
+    "python3"
+  ]
+}

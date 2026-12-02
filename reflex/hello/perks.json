@@ -1,0 +1,13 @@
+{
+  "skill": "reflex:hello",
+  "perks": [
+    {
+      "id": "emit",
+      "summary": "Run the pinned Reflex LPP hello blueprint; read back the greeting in the confined workspace",
+      "destructive": false,
+      "tools": [
+        "reflex_hello"
+      ]
+    }
+  ]
+}
