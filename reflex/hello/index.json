@@ -1,0 +1,18 @@
+{
+  "skill": "hello",
+  "skill_sha": "1e1bcf52f1b74f39b881ca4cd505fc251c5297ece27d17dbe8f8749123fe0266",
+  "file_count": 11,
+  "files": {
+    "SKILL.md": "8f4c3962f0ba734d9f17595f530f4d00a9e83465e913b5489285ed4c0dc5881d",
+    "blueprint.json": "bff2ff7fe814bd4eea1070b78bc832e5491e8881f55996f2a2ad293b5bca5bcc",
+    "ledger.json": "a981108644df291f8cbb0d5baea1c1fbeafb9210fa8a1ae22d4ce454bbfa804e",
+    "perks.json": "3e7240d3f755a2cccca3f549dabf4419e06a4ac71c01e353a40e413ead2fa9dc",
+    "perks/emit/manifesto.json": "9627b1c039cf5e912709c91366a2f01bdac9c779f866042f2a767d946a6f478d",
+    "perks/emit/metadata.json": "6f4730691db97f05b54d8321cd1d87d3298e46929bfe0617c2f7472f2997e1c3",
+    "perks/emit/src/contracts.json": "c33e1ca7c959f6deced782cb5181fa558c8503ce64adf6bc9a49efe167fb27bb",
+    "perks/emit/src/reflex_blueprint.json": "f540216763335b935d3a2b19b231b3c6615401bd289cbbcaf02f11f0eb622aea",
+    "perks/emit/src/reflex_hello.py": "4e142ad87ed5b4b270ba72e27c40cbea2b3e9b105809b3f5809e67f3f303e014",
+    "perks/emit/src/reflex_hello.sh": "a66a747bed3446716d46ff0ed728600c7b3fa1732202989bb7d3e2c5c9916d62",
+    "perks/emit/test/case.json": "01880718bafff42f4d61cf31351d2edbdae8b4ff2ce6a4244390a11915557f36"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "_perk": "emit",
+  "vars": {
+    "CUE": "hello_world"
+  },
+  "expect": {
+    "outputs": [
+      "greeting.txt",
+      "hello_receipt.json"
+    ],
+    "contains": {
+      "greeting.txt": "Hello, world!"
+    },
+    "json": {
+      "hello_receipt.json": {
+        "status": "completed",
+        "text": "Hello, world!",
+        "local_check_passed": true,
+        "action_authorized": false
+      }
+    }
+  }
+}

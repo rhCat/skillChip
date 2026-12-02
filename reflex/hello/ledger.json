@@ -1,0 +1,8 @@
+{
+  "_schema": "task-ledger template for a bounded Reflex greeting; values remain client-side until delegated step",
+  "skill": "reflex:hello",
+  "perk": "emit",
+  "vars": {
+    "CUE": "hello_world"
+  }
+}

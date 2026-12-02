@@ -1,0 +1,36 @@
+{
+  "$schema": "lpp/v0.2.0",
+  "id": "reflex_hello_world",
+  "name": "Reflex hello-world local skill",
+  "version": "1.0",
+  "description": "One effect-free greeting: cue, LPP proposal, local observation, completion or identified refusal. No external action grant.",
+  "entry_state": "idle",
+  "states": {
+    "idle": {"description": "Ready for a cue"},
+    "proposed": {"description": "LPP has selected the greeting"},
+    "completed": {"description": "Local greeting matches the program"},
+    "refused": {"description": "Cue or local observation did not match"}
+  },
+  "terminal_states": {"completed": {}, "refused": {}},
+  "gates": {
+    "g_cue": {"type": "expression", "expression": "cue == 'hello_world'"},
+    "g_other_cue": {"type": "expression", "expression": "cue != 'hello_world'"},
+    "g_observed": {"type": "expression", "expression": "observed == 'Hello, world!'"},
+    "g_other_observation": {"type": "expression", "expression": "observed != 'Hello, world!'"}
+  },
+  "actions": {
+    "a_propose": {"type": "set", "target": "text", "value": "Hello, world!"},
+    "a_cue_refusal": {"type": "set", "target": "refusal_code", "value": "CUE_MISMATCH"},
+    "a_complete": {"type": "set", "target": "observed_match", "value": true},
+    "a_observation_refusal": {"type": "set", "target": "refusal_code", "value": "OBSERVATION_MISMATCH"}
+  },
+  "transitions": [
+    {"id": "t_propose", "from": "idle", "to": "proposed", "on_event": "INVOKE", "gates": ["g_cue"], "actions": ["a_propose"]},
+    {"id": "t_refuse_cue", "from": "idle", "to": "refused", "on_event": "INVOKE", "gates": ["g_other_cue"], "actions": ["a_cue_refusal"]},
+    {"id": "t_complete", "from": "proposed", "to": "completed", "on_event": "OBSERVE", "gates": ["g_observed"], "actions": ["a_complete"]},
+    {"id": "t_refuse_observation", "from": "proposed", "to": "refused", "on_event": "OBSERVE", "gates": ["g_other_observation"], "actions": ["a_observation_refusal"]}
+  ],
+  "safety_invariants": [
+    {"id": "no_unobserved_completion", "expression": "state /= 'completed' \\/ observed_match"}
+  ]
+}
