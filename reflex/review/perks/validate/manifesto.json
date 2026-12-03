@@ -1,0 +1,23 @@
+{
+  "_perk": "validate",
+  "sequence": [
+    "reflex_review"
+  ],
+  "tools": {
+    "reflex_review": {
+      "binary": "python3",
+      "params": {
+        "REVIEW_MD_FILE": "${REVIEW_MD_FILE}",
+        "REVIEW_JSON_FILE": "${REVIEW_JSON_FILE}"
+      }
+    }
+  },
+  "env": {
+    "REVIEW_MD_FILE": "${REVIEW_MD_FILE}",
+    "REVIEW_JSON_FILE": "${REVIEW_JSON_FILE}",
+    "RECORD_STORE": "${record_store}"
+  },
+  "requires": [
+    "python3"
+  ]
+}

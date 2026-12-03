@@ -1,0 +1,20 @@
+{
+  "skill": "review",
+  "skill_sha": "0a7fa87a17f2714ac6cb5788d59ae5811b8b239983cd0578bfa1ffabe27cef7c",
+  "file_count": 13,
+  "files": {
+    "SKILL.md": "1e13891b3136d44fa8b92052c4c06654f6d42c51c75121e6eda7f2329850bf07",
+    "blueprint.json": "3fb474f8f5056208972e8caa088fce57006e2f8042ab65c69fdcd05adf6ef7f8",
+    "ledger.json": "73ebc11ee01238d9a152a2264adfc8c99e0f7a10141ec675d18abcad888c60b1",
+    "perks.json": "91e8f09773e6b0b0f29adf8f91a0c614a58e9253b09a40ac518054d917c8a725",
+    "perks/validate/manifesto.json": "9638e9688a3b7391f34885e8c5786a8daec30c7d56d16d8ac681a2f392eff929",
+    "perks/validate/metadata.json": "530011eda655727b60b00c0d8f2ad17b49dc1a2fbe10b67a2309a2d7d0c2d58f",
+    "perks/validate/src/contracts.json": "cbf60f061f5a9166f4f2b2b084e8ff24d8e9695408b19d24d64b2871e90076a4",
+    "perks/validate/src/reflex_review.py": "9c72a236080d647f81f08674d80d6e1ecdad6fe3a4e5b8261bc944ecbb866f20",
+    "perks/validate/src/reflex_review.sh": "780f470c9010aec1ec039338c616699a5ffa4ce32d130750b72efd38b6e0494a",
+    "perks/validate/test/case.json": "05d4957b6ad6e00b4236874962e6240233b423e63daca7da33ca8994766874eb",
+    "perks/validate/test/fixture/synthetic-review.json": "104db39ee6837c14ca5f5a223374164233c5b1c56a0462b589c4c0a711f4a19c",
+    "perks/validate/test/fixture/synthetic-review.md": "2d1737f9f13851513fe083e8255cd4db42824b609d71a86be6eed0a7977a04b9",
+    "perks/validate/test/test_reflex_review.py": "cbba912dbddc94e431071d9855d9c9e4e8d3a08f7c85e40039d89c47a14a3fe1"
+  }
+}

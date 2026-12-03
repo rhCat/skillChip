@@ -1,0 +1,38 @@
+{
+  "schema": "reflex/self-review-export/v0.1",
+  "status": "red_review_pending_owner",
+  "authority": "derived_from_human_review_markdown_not_generated_judgment",
+  "source": "test/fixture/synthetic-review.md",
+  "source_sha256": "2d1737f9f13851513fe083e8255cd4db42824b609d71a86be6eed0a7977a04b9",
+  "subjects": {
+    "skillchip": {
+      "commit": "cc1e9352d6924e64c6b48e1f9861193ddf60f9d6",
+      "timestamp": "2026-12-02T09:07:41-05:00"
+    }
+  },
+  "counts": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 1
+  },
+  "findings": [
+    {
+      "id": "R01",
+      "priority": "P3",
+      "title": "Synthetic fixture row, not a review finding.",
+      "claim": "**Synthetic fixture row, not a review finding.** `reflex/hello/SKILL.md:1` supplies a public source anchor only for format validation.",
+      "anchors": [
+        {
+          "subject": "skillchip",
+          "path": "reflex/hello/SKILL.md",
+          "start_line": 1,
+          "end_line": 1,
+          "blob_oid": "6f0f1752188a2896a2536fa857c66a1b025cf61e"
+        }
+      ],
+      "observation": "Synthetic format control only; this does not report a defect or attest the source repository.",
+      "proposed_correction": "No code action; this is a parser fixture.",
+      "owner_disposition": "pending"
+    }
+  ]
+}
