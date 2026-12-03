@@ -1,0 +1,28 @@
+{
+  "_perk": "validate",
+  "vars": {
+    "REVIEW_MD_FILE": "${FIXTURE}/synthetic-review.md",
+    "REVIEW_JSON_FILE": "${FIXTURE}/synthetic-review.json"
+  },
+  "expect": {
+    "outputs": [
+      "review_validation.json"
+    ],
+    "json": {
+      "review_validation.json": {
+        "schema": "reflex/review-validation/v0.1",
+        "status": "valid_report_integrity_only",
+        "findings": 1,
+        "counts": {
+          "P1": 0,
+          "P2": 0,
+          "P3": 1
+        },
+        "source_authenticated": false,
+        "findings_adjudicated": false,
+        "owner_disposition": "pending",
+        "action_authorized": false
+      }
+    }
+  }
+}

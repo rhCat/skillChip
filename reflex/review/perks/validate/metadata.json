@@ -1,0 +1,19 @@
+{
+  "perk": "validate",
+  "skill": "reflex:review",
+  "description": "Confined read-only validation of a staged human review Markdown/JSON pair",
+  "rules": [
+    "Require two absolute same-directory regular files, bounded length and no symlinks",
+    "Compare Markdown digest and all table rows, IDs, anchors, counts, source pin formats and pending owner disposition",
+    "Do not claim Git remote authentication, finding truth, TLAPS proof, action grant or owner acceptance"
+  ],
+  "usage": "Claim the two declared path keys, stage files read-only, then read review_validation.json and governed run ledger",
+  "limitation": "Checks report integrity, not the source commits or correctness of the review",
+  "minimal_example": {
+    "perk": "validate",
+    "vars": {
+      "REVIEW_MD_FILE": "/cyberware_cargo/reviews/CASE.md",
+      "REVIEW_JSON_FILE": "/cyberware_cargo/reviews/CASE.json"
+    }
+  }
+}

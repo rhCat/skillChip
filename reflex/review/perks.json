@@ -1,0 +1,13 @@
+{
+  "skill": "reflex:review",
+  "perks": [
+    {
+      "id": "validate",
+      "summary": "Check staged Markdown/JSON review integrity and pending owner disposition; no Git or finding certification",
+      "destructive": false,
+      "tools": [
+        "reflex_review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "tool": "reflex_review",
+  "inputs": {
+    "REVIEW_MD_FILE": {
+      "type": "string",
+      "required": true
+    },
+    "REVIEW_JSON_FILE": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "outputs": {
+    "receipt": {
+      "path": "${RECORD_STORE}/review_validation.json",
+      "type": "file"
+    }
+  },
+  "checks": {
+    "exit_zero": true,
+    "output_exists": "${RECORD_STORE}/review_validation.json"
+  }
+}

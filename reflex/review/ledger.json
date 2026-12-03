@@ -1,0 +1,9 @@
+{
+  "_schema": "task-ledger template; stage exact review pair read-only before claiming",
+  "skill": "reflex:review",
+  "perk": "validate",
+  "vars": {
+    "REVIEW_MD_FILE": "/cyberware_cargo/reviews/CASE.md",
+    "REVIEW_JSON_FILE": "/cyberware_cargo/reviews/CASE.json"
+  }
+}
